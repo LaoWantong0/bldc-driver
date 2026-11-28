@@ -28,7 +28,6 @@ static volatile uint8_t  g_fault     = 0;
 static int16_t  g_target_rpm = 0;
 static int32_t  g_integ      = 0;
 static uint32_t g_last_hall_ms = 0;
-static uint8_t  g_hall_seen  = 0;
 
 /* ---------------- 底层：PWM / 使能 ---------------- */
 
@@ -133,7 +132,6 @@ void bldc_start(void)
     g_mode = CTRL_OPEN_DUTY;
     g_integ = 0;
     g_last_hall_ms = millis();
-    g_hall_seen = 0;
     apply_step(g_step);
 }
 
@@ -182,7 +180,6 @@ void bldc_set_speed(int16_t rpm)
     }
     g_mode = CTRL_SPEED;
     g_last_hall_ms = millis();
-    g_hall_seen = 0;
     apply_step(g_step);                /* 先给一个初始相，等霍尔中断接手 */
 }
 
@@ -210,7 +207,6 @@ void bldc_on_hall(uint8_t hall)
     apply_step(g_step);
 
     g_last_hall_ms = millis();
-    g_hall_seen = 1;
 }
 
 /* 1 ms 周期：保护 + 速度环 */

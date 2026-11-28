@@ -7,6 +7,33 @@
 
 ---
 
+## 0. 快速开始（工程已配置好，可直接编译）
+
+```
+motor_bldc.uvprojx   Keil MDK 工程（Cortex-M3 / STM32F103C8 / ARMCC V5.06）
+Start/               启动文件、CMSIS、系统时钟（SystemCoreClock = 72 MHz）
+Library/             StdPeriph 库源码
+User/                应用代码
+User/System/stm32f10x_conf.h   库配置（所有模块已打开）
+tools/               Python 上位机
+```
+
+编译（命令行，等价于 Keil 里按 F7）：
+
+```bat
+UV4.exe -r motor_bldc.uvprojx -j0 -o build.log
+fromelf --bin -o Objects\motor_bldc.bin Objects\motor_bldc.axf
+```
+
+也可以直接用 Keil 打开 `motor_bldc.uvprojx`，按 **F7** 编译、**F8** 下载（需 ST-Link）。
+
+当前占用：**Code 7772 B / RAM 2536 B**，Flash 8 KB 不到，F103C8（64 KB）余量充足。
+
+> 工程里的关键宏：`USE_STDPERIPH_DRIVER,STM32F10X_MD`；
+> 包含路径：`.\Start;.\Library;.\User;.\User\System`。
+
+---
+
 ## 1. 硬件接线
 
 ### 1.1 器件
@@ -65,8 +92,8 @@ tools/
   host.py        Python 上位机：串口收遥测，实时画电压/电流/转速
 ```
 
-编译：把这几个文件加入你现有的 StdPeriph 工程即可（`stm32f10x_conf.h` 需打开
-`TIM / ADC / USART / GPIO / EXTI / MISC`）。
+编译：工程已经配好（`motor_bldc.uvprojx`），直接把 `User/` 下这 6 个 .c 编译进去即可。
+`User/System/stm32f10x_conf.h` 已打开 `TIM / ADC / USART / GPIO / EXTI / MISC`。
 
 ---
 

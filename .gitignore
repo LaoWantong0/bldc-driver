@@ -1,6 +1,7 @@
 # Keil / 编译产物
 Objects/
 Listings/
+DebugConfig/
 *.o
 *.d
 *.crf
@@ -12,6 +13,9 @@ Listings/
 *.htm
 *.dep
 build_*.log
+build.log
+*.uvguix.*
+*.uvoptx
 
 # Python
 __pycache__/
